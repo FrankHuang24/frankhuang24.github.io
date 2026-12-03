@@ -9,11 +9,13 @@
 
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #1f2933;
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --text: #1c242b;
       --body: #334155;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #e6e4de;
+      --divider: #eceae4;
       --accent: #164e78;
       --accent-soft: #eef5fb;
       --accent-border: #cde0f0;
@@ -29,6 +31,7 @@
       margin: 0;
       color: var(--body);
       background: var(--bg);
+      border-top: 3px solid var(--accent);
       font-family: var(--sans);
       font-size: 16px;
       line-height: 1.68;
@@ -38,14 +41,19 @@
     main {
       max-width: 860px;
       margin: 0 auto;
-      padding: 52px 24px 64px;
+      padding: 44px 24px 64px;
     }
 
-    /* Header */
+    /* Header Card */
     header {
       display: flex;
-      align-items: flex-start;
-      gap: 40px;
+      align-items: center;
+      gap: 36px;
+      padding: 28px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
     }
 
     .profile {
@@ -54,9 +62,9 @@
     }
 
     h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: var(--serif);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.15;
@@ -66,25 +74,25 @@
     .subtitle {
       margin: 0 0 14px;
       color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.5;
     }
 
     .bio {
       margin: 0 0 18px;
-      font-size: 16px;
+      font-size: 15.8px;
       color: var(--body);
     }
 
     .photo {
       flex-shrink: 0;
-      width: 156px;
-      height: 196px;
+      width: 150px;
+      height: 188px;
       object-fit: cover;
       object-position: center 20%;
       border-radius: 10px;
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
     /* Links */
@@ -144,12 +152,12 @@
 
     /* Sections */
     section {
-      margin-top: 44px;
+      margin-top: 42px;
     }
 
     h2 {
       position: relative;
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       padding-bottom: 10px;
       font-family: var(--serif);
       font-size: 22px;
@@ -198,7 +206,7 @@
     .entry {
       padding-bottom: 24px;
       margin-bottom: 24px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--divider);
     }
 
     .paper:last-child,
@@ -218,8 +226,8 @@
     }
 
     .paper-meta .self {
-      color: #a14d1c;
-      font-weight: 600;
+      color: var(--text);
+      font-weight: 650;
     }
 
     .venue {
@@ -268,15 +276,15 @@
       font-size: 13.5px;
       font-weight: 500;
       color: var(--accent);
-      background: var(--accent-soft);
+      background: var(--card);
       border: 1px solid var(--accent-border);
       border-radius: 5px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .action-links a:hover {
-      background: #e1eef8;
-      border-color: #aac9e2;
+      background: var(--accent-soft);
+      border-color: #9ec2df;
       text-decoration: none;
     }
 
@@ -303,21 +311,23 @@
 
     @media (max-width: 640px) {
       main {
-        padding: 32px 18px 48px;
+        padding: 24px 16px 48px;
       }
 
       header {
         flex-direction: column-reverse;
+        align-items: flex-start;
         gap: 20px;
+        padding: 22px 20px;
       }
 
       h1 {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .photo {
-        width: 132px;
-        height: 166px;
+        width: 128px;
+        height: 160px;
       }
     }
   </style>
@@ -329,15 +339,13 @@
       <div class="profile">
         <h1>Weibo Huang</h1>
         <p class="subtitle">
-          M.S. Student in Management Science and Engineering<br />
           Antai College of Economics and Management, Shanghai Jiao Tong University
         </p>
         <p class="bio">
-          I am advised by
+          I am an M.S. student in Management Science and Engineering, advised by
           <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Professor Cheng Hua</a>.
           In Fall 2025, I was an exchange student at the University of Minnesota&rsquo;s
-          Carlson School of Management, where I began collaborating with
-          <a class="person-link" href="https://jeffhongliu.github.io/index.html" target="_blank" rel="noopener">Professor L. Jeff Hong</a>.
+          Carlson School of Management.
         </p>
         <nav class="profile-links" aria-label="Contact and academic profiles">
           <a class="pill-link" href="mailto:weibohuang824@gmail.com">Email</a>
@@ -345,17 +353,18 @@
           <a class="pill-link" href="https://github.com/FrankHuang24" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
-      <img class="photo" src="images/weibo_huang.jpg" alt="Weibo Huang" width="156" height="196" />
+      <img class="photo" src="images/weibo_huang.jpg" alt="Weibo Huang" width="150" height="188" />
     </header>
 
     <section id="research" aria-labelledby="research-heading">
       <h2 id="research-heading">Research Interests</h2>
       <p>
         My research focuses on <strong>sequential decision-making under uncertainty</strong>,
-        particularly Bayesian optimization and Gaussian process bandits. I study how to build
-        flexible models from limited, noisy data and when acquiring additional information is
-        worth its cost. More broadly, I am interested in adaptive experimentation and resource
-        allocation in AI systems, business operations, and scientific discovery.
+        spanning Bayesian optimization, Gaussian process bandits, and zeroth-order optimization.
+        I study how to build flexible models from limited, noisy data and when acquiring
+        additional information is worth its cost. More broadly, I am interested in adaptive
+        experimental design and resource allocation for LLM agents, business operations, and
+        scientific discovery.
       </p>
     </section>
 
