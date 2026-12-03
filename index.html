@@ -8,29 +8,44 @@
   <link rel="canonical" href="https://frankhuang24.github.io/" />
 
   <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2933;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #164e78;
+      --accent-soft: #eef5fb;
+      --accent-border: #cde0f0;
+      --serif: Charter, Georgia, "Iowan Old Style", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      color: #1f2933;
-      background: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1.65;
+      color: var(--body);
+      background: var(--bg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
 
     main {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 48px 24px 56px;
+      padding: 52px 24px 64px;
     }
 
+    /* Header */
     header {
       display: flex;
       align-items: flex-start;
-      gap: 36px;
+      gap: 40px;
     }
 
     .profile {
@@ -39,53 +54,128 @@
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 36px;
-      font-weight: 650;
-      line-height: 1.2;
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      margin-bottom: 14px;
-      color: #5f6b7a;
-      font-size: 16px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15.5px;
       line-height: 1.55;
     }
 
     .bio {
-      margin-bottom: 14px;
+      margin: 0 0 18px;
       font-size: 16px;
+      color: var(--body);
     }
 
     .photo {
       flex-shrink: 0;
-      width: 150px;
-      height: 194px;
+      width: 156px;
+      height: 196px;
       object-fit: cover;
-      object-position: center top;
-      border: 1px solid #d8dee6;
-      border-radius: 8px;
+      object-position: center 20%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
+    /* Links */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .person-link {
+      color: inherit;
+      border-bottom: 1px dotted #94a3b8;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .person-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 13px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-link:hover {
+      background: #e1eef8;
+      border-color: #aac9e2;
+      text-decoration: none;
+    }
+
+    /* Sections */
     section {
-      margin-top: 36px;
-      padding-top: 22px;
-      border-top: 1px solid #d8dee6;
+      margin-top: 44px;
     }
 
     h2 {
-      margin: 0 0 16px;
-      font-size: 21px;
-      font-weight: 650;
-      line-height: 1.35;
+      position: relative;
+      margin: 0 0 22px;
+      padding-bottom: 10px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 36px;
+      height: 2px;
+      background: var(--accent);
     }
 
     h3 {
       margin: 0 0 5px;
+      font-family: var(--serif);
       font-size: 18px;
-      font-weight: 650;
-      line-height: 1.45;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
     }
 
     p {
@@ -97,90 +187,137 @@
       margin-bottom: 0;
     }
 
-    a {
-      color: #075985;
-      text-decoration: none;
-      text-underline-offset: 3px;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    a:focus-visible {
-      outline: 2px solid #075985;
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-
     strong {
-      font-weight: 650;
+      color: var(--text);
+      font-weight: 600;
     }
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 18px;
-      margin: 0;
-      font-size: 15px;
+    /* Papers & Projects */
+    .paper,
+    .project,
+    .entry {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .links a {
-      white-space: nowrap;
-    }
-
-    .paper + .paper,
-    .project + .project {
-      margin-top: 26px;
+    .paper:last-child,
+    .project:last-child,
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
     }
 
     .paper-meta,
     .project-meta {
-      margin-bottom: 5px;
-      color: #5f6b7a;
-      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
-    .paper-status {
-      margin-bottom: 8px;
-      font-size: 15px;
+    .paper-meta .self {
+      color: #a14d1c;
       font-weight: 600;
     }
 
+    .venue {
+      font-style: italic;
+      color: var(--body);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 8px;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      vertical-align: 1px;
+    }
+
+    .badge-published {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-status {
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
     .paper-description {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .action-links a {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 5px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-links a:hover {
+      background: #e1eef8;
+      border-color: #aac9e2;
+      text-decoration: none;
+    }
+
+    /* Compact lists */
+    .simple-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-note {
+      color: var(--muted);
+      font-size: 14.5px;
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 48px;
       padding-top: 18px;
-      border-top: 1px solid #d8dee6;
-      color: #5f6b7a;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
       font-size: 14px;
     }
 
     @media (max-width: 640px) {
       main {
-        padding: 32px 20px 40px;
+        padding: 32px 18px 48px;
       }
 
       header {
-        flex-direction: column;
-        gap: 22px;
+        flex-direction: column-reverse;
+        gap: 20px;
       }
 
       h1 {
-        font-size: 31px;
+        font-size: 32px;
       }
 
       .photo {
-        width: 128px;
-        height: 165px;
-      }
-
-      section {
-        margin-top: 30px;
-        padding-top: 20px;
+        width: 132px;
+        height: 166px;
       }
     }
   </style>
@@ -193,83 +330,92 @@
         <h1>Weibo Huang</h1>
         <p class="subtitle">
           M.S. Student in Management Science and Engineering<br />
-          Antai College of Economics and Management<br />
-          Shanghai Jiao Tong University
+          Antai College of Economics and Management, Shanghai Jiao Tong University
         </p>
         <p class="bio">
-          I am advised by Professor Cheng Hua. In Fall 2025, I was an
-          exchange student at the University of Minnesota&rsquo;s
-          Carlson School of Management.
+          I am advised by
+          <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Professor Cheng Hua</a>.
+          In Fall 2025, I was an exchange student at the University of Minnesota&rsquo;s
+          Carlson School of Management, where I began collaborating with
+          <a class="person-link" href="https://jeffhongliu.github.io/index.html" target="_blank" rel="noopener">Professor L. Jeff Hong</a>.
         </p>
-        <nav class="links" aria-label="Contact and academic profiles">
-          <a href="mailto:3338725059@sjtu.edu.cn">Email</a>
-          <a href="https://github.com/FrankHuang24">GitHub</a>
-          <a href="files/Weibo_Huang_CV.pdf">CV</a>
+        <nav class="profile-links" aria-label="Contact and academic profiles">
+          <a class="pill-link" href="mailto:weibohuang824@gmail.com">Email</a>
+          <a class="pill-link" href="files/Weibo_Huang_CV.pdf" target="_blank" rel="noopener">CV</a>
+          <a class="pill-link" href="https://github.com/FrankHuang24" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
-      <img class="photo" src="images/weibo_huang.jpg" alt="Weibo Huang" width="150" height="194" />
+      <img class="photo" src="images/weibo_huang.jpg" alt="Weibo Huang" width="156" height="196" />
     </header>
 
     <section id="research" aria-labelledby="research-heading">
       <h2 id="research-heading">Research Interests</h2>
       <p>
-        My research interests center on sequential decision-making under
-        uncertainty. My current work in Bayesian optimization and Gaussian
-        process bandits examines how to learn useful models from limited,
-        noisy data and when acquiring more information is worth its cost.
-        More broadly, I am interested in adaptive experimentation and resource
-        allocation in AI, scientific discovery, and business operations.
+        My research focuses on <strong>sequential decision-making under uncertainty</strong>,
+        particularly Bayesian optimization and Gaussian process bandits. I study how to build
+        flexible models from limited, noisy data and when acquiring additional information is
+        worth its cost. More broadly, I am interested in adaptive experimentation and resource
+        allocation in AI systems, business operations, and scientific discovery.
       </p>
     </section>
 
     <section id="papers" aria-labelledby="papers-heading">
-      <h2 id="papers-heading">Research Papers</h2>
+      <h2 id="papers-heading">Featured Papers</h2>
 
       <article class="paper">
         <h3>ALAS: Additive Learnable Alpha-Stable Kernels for Flexible Bayesian Optimization</h3>
-        <p class="paper-meta"><strong>Weibo Huang</strong>, Cheng Hua</p>
-        <p class="paper-status">ICML 2026</p>
-        <p class="paper-description">
-          We developed a GP kernel family that learns effective smoothness
-          from data, helping Bayesian optimization adapt to unknown objective
-          structure. Information-gain and regret guarantees connect the
-          kernel&rsquo;s spectral behavior to optimization performance.
-          Experiments demonstrate robust performance across smooth, rough,
-          and oscillatory benchmarks.
+        <p class="paper-meta">
+          <span class="self">Weibo Huang</span>,
+          <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Cheng Hua</a>
+          &middot; <span class="badge badge-published">ICML 2026</span>
         </p>
-        <p class="links">
-          <a href="https://proceedings.mlr.press/v306/huang26o.html">Paper</a>
-          <a href="https://arxiv.org/abs/2607.18282">arXiv</a>
-          <a href="https://github.com/FrankHuang24/ALAS-BO">Code</a>
-          <a href="https://icml.cc/media/PosterPDFs/ICML%202026/64899.png?t=1782975947.4695845">Poster</a>
+        <p class="paper-description">
+          Fixed-smoothness kernels can struggle under model mismatch, while spectral mixture kernels
+          are often hard to fit from limited data. We developed ALAS, a Gaussian process kernel family
+          based on alpha-stable spectral distributions that learns effective smoothness directly from data,
+          backed by information-gain and regret guarantees and robust gains across smooth, rough, and
+          oscillatory benchmarks.
+        </p>
+        <p class="action-links">
+          <a href="https://proceedings.mlr.press/v306/huang26o.html" target="_blank" rel="noopener">Paper</a>
+          <a href="https://arxiv.org/abs/2607.18282" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://github.com/FrankHuang24/ALAS-BO" target="_blank" rel="noopener">Code</a>
+          <a href="https://icml.cc/media/PosterPDFs/ICML%202026/64899.png?t=1782975947.4695845" target="_blank" rel="noopener">Poster</a>
         </p>
       </article>
 
       <article class="paper">
         <h3>Gaussian Process Bandits with Paired Auxiliary Observations</h3>
-        <p class="paper-meta"><strong>Weibo Huang</strong>, Qing Feng, Ruihao Zhu, Cheng Hua</p>
-        <p class="paper-description">
-          AI-GPB exploits correlated noise in paired observations to make
-          expensive evaluations more informative, without requiring the
-          auxiliary mean to approximate the objective. Our analysis accounts
-          for the persistent bias introduced by estimating this mean from
-          offline data.
+        <p class="paper-meta">
+          <span class="self">Weibo Huang</span>,
+          <a class="person-link" href="https://qfeng48.github.io/" target="_blank" rel="noopener">Qing Feng</a>,
+          <a class="person-link" href="https://rzhu.github.io/" target="_blank" rel="noopener">Ruihao Zhu</a>,
+          <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Cheng Hua</a>
+          &middot; <span class="badge badge-status">Preprint &middot; Oct 2026</span>
         </p>
-        <p class="links">
-          <a href="https://arxiv.org/abs/2610.24737">arXiv</a>
-          <a href="https://arxiv.org/pdf/2610.24737">PDF</a>
+        <p class="paper-description">
+          Costly evaluations often come with inexpensive auxiliary observations that share sources of noise.
+          AI-GPB exploits this noise correlation to reduce variance without requiring the auxiliary mean
+          to approximate the target objective, with kernel-dependent regret bounds accounting for persistent
+          offline estimation bias.
+        </p>
+        <p class="action-links">
+          <a href="https://arxiv.org/abs/2610.24737" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://arxiv.org/pdf/2610.24737" target="_blank" rel="noopener">PDF</a>
         </p>
       </article>
 
       <article class="paper">
-        <h3>Learning Preference Distributions for Diverse Pareto Fronts via Decision-dependent Bilevel Optimization</h3>
-        <p class="paper-meta">Qilong Wu, Zhihao Gu, <strong>Weibo Huang</strong>, Junchi Yang</p>
-        <p class="paper-status">Manuscript under review</p>
+        <h3>Learning Preference Distributions for Diverse Pareto Fronts via Decision-Dependent Bilevel Optimization</h3>
+        <p class="paper-meta">
+          Qilong Wu, Zhihao Gu, <span class="self">Weibo Huang</span>,
+          <a class="person-link" href="https://junchi-michael-yang.github.io/" target="_blank" rel="noopener">Junchi Yang</a>
+          &middot; <span class="badge badge-status">Under Review</span>
+        </p>
         <p class="paper-description">
-          This work jointly learns a hypernetwork and a preference-sampling distribution
-          to produce diverse trade-off solutions in multiobjective optimization.
-          The approach uses decision-dependent bilevel optimization, with
-          convergence guarantees for a first-order penalty algorithm.
+          Jointly trains a hypernetwork and adapts preference sampling via decision-dependent bilevel
+          optimization to maximize Pareto-front diversity in multi-objective optimization, establishing
+          convergence guarantees for a first-order penalty algorithm under the K&Lstrok; property.
         </p>
       </article>
     </section>
@@ -278,30 +424,78 @@
       <h2 id="ongoing-heading">Ongoing Research</h2>
 
       <article class="project">
-        <h3>Cost-Aware Bayesian Optimization</h3>
-        <p class="project-meta">Joint work with Qian Xie</p>
+        <h3>Regret Analysis of Cost-Aware Bayesian Optimization in Adaptive Stopping and Anytime Settings</h3>
+        <p class="project-meta">
+          Joint work with
+          <a class="person-link" href="https://qianjanexie.github.io/" target="_blank" rel="noopener">Qian Xie</a>
+          &middot; <span class="venue">Manuscript available upon request</span>
+        </p>
         <p>
-          We study the tradeoff between evaluation cost and final solution
-          quality. We established expected-budget guarantees for
-          fixed-parameter Pandora&rsquo;s Box Gittins-index policies and
-          anytime regret bounds for the adaptive PBGI-D variant.
+          We develop a unified regret analysis of cost-aware Bayesian optimization under GP priors,
+          studying expected improvement per cost and Pandora&rsquo;s Box Gittins-index policies.
+          We establish polynomial simple-regret guarantees for adaptive stopping and anytime settings
+          matching Mat&eacute;rn RKHS minimax rates.
         </p>
       </article>
 
       <article class="project">
         <h3>Global Exploration and Local Refinement in Bayesian Optimization</h3>
-        <p class="project-meta">With guidance from L. Jeff Hong and Cheng Hua</p>
+        <p class="project-meta">
+          With guidance from
+          <a class="person-link" href="https://jeffhongliu.github.io/index.html" target="_blank" rel="noopener">L. Jeff Hong</a>
+          and
+          <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Cheng Hua</a>
+        </p>
         <p>
-          I am developing a two-level approach to high-dimensional Bayesian
-          optimization, combining global GP-guided exploration with local
-          refinement. The work studies how local smoothness and information
-          retained from previous searches can improve the allocation of a
-          limited evaluation budget.
+          Developing a two-level framework for high-dimensional Bayesian optimization that pairs
+          global GP-guided exploration with curvature-aware local refinement, framing when to
+          continue or restart local search as a resource-allocation decision.
         </p>
       </article>
     </section>
 
-    <footer>Last updated November 2026</footer>
+    <section id="teaching" aria-labelledby="teaching-heading">
+      <h2 id="teaching-heading">Teaching &amp; Applied Collaborations</h2>
+
+      <article class="entry">
+        <h3>Teaching Assistant, Regression Analysis</h3>
+        <p class="project-meta">Shanghai Jiao Tong University &middot; Spring 2025 (60 undergraduates)</p>
+        <p>
+          Led weekly Q&amp;A sessions on statistics and regression methods alongside
+          <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Professor Cheng Hua</a>.
+          Contributed to designing and grading the final project&mdash;a Kaggle competition on colorectal
+          cancer prediction&mdash;and provided technical support throughout the semester.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Industry-Academic Collaborations</h3>
+        <p class="project-meta">Research group projects at SJTU</p>
+        <ul class="simple-list">
+          <li>
+            <strong>Chanleo (Enterprise AI):</strong> Collaborating with
+            <a class="person-link" href="https://www.acem.sjtu.edu.cn/en/faculty/huacheng.html" target="_blank" rel="noopener">Prof. Cheng Hua</a>
+            to pair adaptive enterprise ontologies with business world models for real-time
+            counterfactual simulation and interpretable operational decisions.
+          </li>
+          <li>
+            <strong>BASF (Fluid Simulation):</strong> Built deep-learning surrogate models to
+            accelerate 2D-to-3D CFD simulations of toxic gas dispersion for fast pipeline safety evaluation.
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="honors" aria-labelledby="honors-heading">
+      <h2 id="honors-heading">Selected Honors</h2>
+      <ul class="simple-list">
+        <li><strong>Horizon Scholarship</strong>, Shanghai Jiao Tong University <span class="meta-note">(2026, top 10% of cohort with publications)</span></li>
+        <li><strong>First-Class Graduate Scholarship</strong>, Shanghai Jiao Tong University <span class="meta-note">(2025, 2026)</span></li>
+        <li><strong>Dean&rsquo;s List</strong>, Carlson School of Management, University of Minnesota <span class="meta-note">(Fall 2025)</span></li>
+      </ul>
+    </section>
+
+    <footer>Last updated December 2026</footer>
   </main>
 </body>
 </html>
