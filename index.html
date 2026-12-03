@@ -13,7 +13,7 @@
       --card: #ffffff;
       --text: #1c242b;
       --body: #334155;
-      --muted: #64748b;
+      --muted: #5b6877;
       --border: #e6e4de;
       --divider: #eceae4;
       --accent: #164e78;
@@ -113,8 +113,8 @@
     }
 
     .person-link {
-      color: inherit;
-      border-bottom: 1px dotted #94a3b8;
+      color: #243447;
+      border-bottom: 1px solid #cbd5e1;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -220,19 +220,23 @@
     .paper-meta,
     .project-meta {
       margin-bottom: 10px;
-      color: var(--muted);
+      color: #334155;
       font-size: 14.5px;
       line-height: 1.55;
     }
 
+    .entry .project-meta {
+      color: var(--muted);
+    }
+
     .paper-meta .self {
-      color: var(--text);
+      color: #111827;
       font-weight: 650;
     }
 
     .venue {
       font-style: italic;
-      color: var(--body);
+      color: var(--muted);
     }
 
     .badge {
@@ -360,7 +364,7 @@
       <h2 id="research-heading">Research Interests</h2>
       <p>
         My research focuses on <strong>sequential decision-making under uncertainty</strong>,
-        spanning Bayesian optimization, Gaussian process bandits, and zeroth-order optimization.
+        including Bayesian optimization, Gaussian process bandits, and zeroth-order optimization.
         I study how to build flexible models from limited, noisy data and when acquiring
         additional information is worth its cost. More broadly, I am interested in adaptive
         experimental design and resource allocation for LLM agents, business operations, and
@@ -387,7 +391,6 @@
         </p>
         <p class="action-links">
           <a href="https://proceedings.mlr.press/v306/huang26o.html" target="_blank" rel="noopener">Paper</a>
-          <a href="https://arxiv.org/abs/2607.18282" target="_blank" rel="noopener">arXiv</a>
           <a href="https://github.com/FrankHuang24/ALAS-BO" target="_blank" rel="noopener">Code</a>
           <a href="https://icml.cc/media/PosterPDFs/ICML%202026/64899.png?t=1782975947.4695845" target="_blank" rel="noopener">Poster</a>
         </p>
@@ -403,10 +406,10 @@
           &middot; <span class="badge badge-status">Preprint &middot; Oct 2026</span>
         </p>
         <p class="paper-description">
-          Costly evaluations often come with inexpensive auxiliary observations that share sources of noise.
-          AI-GPB exploits this noise correlation to reduce variance without requiring the auxiliary mean
-          to approximate the target objective, with kernel-dependent regret bounds accounting for persistent
-          offline estimation bias.
+          We introduce AI-GPB, a Gaussian process bandit algorithm that exploits noise correlation in
+          paired auxiliary observations without requiring the auxiliary mean to approximate the objective.
+          We derive kernel-dependent regret bounds quantifying variance reduction under offline estimation
+          error, achieving lower cumulative and simple regret across benchmarks.
         </p>
         <p class="action-links">
           <a href="https://arxiv.org/abs/2610.24737" target="_blank" rel="noopener">arXiv</a>
