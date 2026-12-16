@@ -32,6 +32,10 @@
       scroll-behavior: smooth;
     }
 
+    html:has(.plot-viewer[open]) {
+      overflow: hidden;
+    }
+
     body {
       margin: 0;
       color: var(--body);
@@ -55,7 +59,7 @@
     }
 
     .nav-inner {
-      max-width: 800px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 11px 24px;
       display: flex;
@@ -82,7 +86,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 22px;
     }
 
     .nav-links a {
@@ -98,7 +102,7 @@
     }
 
     main {
-      max-width: 800px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 36px 24px 64px;
     }
@@ -107,8 +111,8 @@
     header {
       display: flex;
       align-items: center;
-      gap: 34px;
-      padding: 28px 32px;
+      gap: 32px;
+      padding: 28px 30px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -135,12 +139,14 @@
       color: var(--muted);
       font-size: 15px;
       line-height: 1.5;
+      text-wrap: pretty;
     }
 
     .bio {
       margin: 0 0 18px;
       font-size: 15.8px;
       color: var(--body);
+      text-wrap: pretty;
     }
 
     .photo {
@@ -247,6 +253,10 @@
       line-height: 1.4;
     }
 
+    #papers h3 {
+      text-wrap: balance;
+    }
+
     p {
       margin: 0 0 10px;
     }
@@ -275,12 +285,14 @@
       grid-template-columns: 88px 1fr;
       gap: 14px;
       align-items: baseline;
-      font-size: 15.2px;
+      font-size: 16px;
+      color: var(--body);
     }
 
     .news-date {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 14.5px;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -289,8 +301,8 @@
     .paper,
     .project,
     .entry {
-      padding-bottom: 24px;
-      margin-bottom: 24px;
+      padding-bottom: 26px;
+      margin-bottom: 26px;
       border-bottom: 1px solid var(--divider);
     }
 
@@ -377,6 +389,92 @@
       text-decoration: none;
     }
 
+    /* Paper Figures */
+    .paper-figure {
+      margin: 22px auto 0;
+      max-width: 650px;
+    }
+
+    .paper-figure--alas {
+      max-width: 520px;
+    }
+
+    .paper-figure--gpb {
+      max-width: 100%;
+    }
+
+    .paper-figure a {
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .paper-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .paper-figure figcaption {
+      max-width: 620px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    /* Native Lightbox Dialog */
+    .plot-viewer {
+      max-width: 94vw;
+      max-height: 92vh;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.24);
+    }
+
+    .plot-viewer::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .plot-dialog-inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .plot-bar button {
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font: 500 14px/1.4 var(--sans);
+      cursor: pointer;
+    }
+
+    .plot-viewer img {
+      display: block;
+      max-width: 92vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      padding: 14px;
+      margin: 0 auto;
+    }
+
     /* Compact lists */
     .simple-list {
       margin: 0;
@@ -397,7 +495,7 @@
       padding: 0;
       display: grid;
       gap: 8px;
-      font-size: 15.2px;
+      font-size: 15.5px;
     }
 
     .contact-row {
@@ -408,14 +506,15 @@
     }
 
     .contact-label {
-      min-width: 82px;
+      min-width: 78px;
       color: var(--muted);
       font-size: 14.5px;
+      font-weight: 500;
     }
 
     .email-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 14.2px;
+      font-size: 14.5px;
       color: var(--text);
     }
 
@@ -455,7 +554,7 @@
       }
 
       .nav-links {
-        gap: 12px 14px;
+        gap: 14px 18px;
       }
 
       main {
@@ -486,6 +585,25 @@
         grid-template-columns: 1fr;
         gap: 2px;
       }
+
+      .paper-figure {
+        margin-top: 18px;
+      }
+    }
+
+    @media print {
+      .site-nav {
+        position: static;
+      }
+      .paper-figure {
+        break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
   </style>
 </head>
@@ -495,11 +613,9 @@
     <div class="nav-inner">
       <a class="nav-brand" href="#top">Weibo Huang</a>
       <div class="nav-links">
-        <a href="#research">Research</a>
         <a href="#news">News</a>
-        <a href="#papers">Papers</a>
-        <a href="#ongoing">Ongoing</a>
-        <a href="#teaching">Teaching</a>
+        <a href="#papers">Research</a>
+        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -545,23 +661,31 @@
         <li class="news-item">
           <span class="news-date">Oct 2026</span>
           <span>
-            Released our preprint
+            Our new work
             <a href="https://arxiv.org/abs/2610.24737" target="_blank" rel="noopener"><em>Gaussian Process Bandits with Paired Auxiliary Observations</em></a>
-            (AI-GPB) on arXiv.
+            is now available on arXiv!
           </span>
         </li>
         <li class="news-item">
           <span class="news-date">Jul 2026</span>
           <span>
-            Presented our paper
+            Presented
             <a href="https://proceedings.mlr.press/v306/huang26o.html" target="_blank" rel="noopener"><em>ALAS</em></a>
-            at <strong>ICML 2026</strong> in Seoul.
+            at <strong>ICML 2026</strong> in Seoul. Had a wonderful time sharing our work and connecting with the BO community.
           </span>
         </li>
         <li class="news-item">
-          <span class="news-date">Fall 2025</span>
+          <span class="news-date">May 2026</span>
           <span>
-            Spent the semester as an exchange student at the Carlson School of Management, University of Minnesota.
+            Our paper
+            <a href="https://proceedings.mlr.press/v306/huang26o.html" target="_blank" rel="noopener"><em>ALAS</em></a>
+            is accepted to <strong>ICML 2026</strong>!
+          </span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">Dec 2025</span>
+          <span>
+            Completed an unforgettable exchange semester at the University of Minnesota. Go Gophers!
           </span>
         </li>
       </ul>
@@ -589,6 +713,14 @@
           <a href="https://github.com/FrankHuang24/ALAS-BO" target="_blank" rel="noopener">Code</a>
           <a href="https://icml.cc/media/PosterPDFs/ICML%202026/64899.png?t=1782975947.4695845" target="_blank" rel="noopener">Poster</a>
         </p>
+        <figure class="paper-figure paper-figure--alas">
+          <a href="images/alas-inline.png" data-plot="ALAS · Adaptive smoothness">
+            <img src="images/alas-inline.png" alt="ALAS adapts alpha to fit sharp local structure on a rough objective more closely than RBF" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>
+            On a rough objective, ALAS lowers <em>&alpha;</em> to fit sharp local structure where RBF oversmooths, finding a better solution.
+          </figcaption>
+        </figure>
       </article>
 
       <article class="paper">
@@ -610,6 +742,14 @@
           <a href="https://arxiv.org/abs/2610.24737" target="_blank" rel="noopener">arXiv</a>
           <a href="https://arxiv.org/pdf/2610.24737" target="_blank" rel="noopener">PDF</a>
         </p>
+        <figure class="paper-figure paper-figure--gpb">
+          <a href="images/ai-gpb-inline.png" data-plot="AI-GPB · Paired noise correction">
+            <img src="images/ai-gpb-inline.png" alt="AI-GPB offline centering, observation variance reduction, and improved GP posterior acquisition" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>
+            AI-GPB uses the offline auxiliary mean only for centering and exploits correlated noise to reduce observation variance, sharpening the posterior and improving acquisition quality.
+          </figcaption>
+        </figure>
       </article>
 
       <article class="paper">
@@ -624,6 +764,14 @@
           optimization to maximize Pareto-front diversity in multi-objective optimization, establishing
           convergence guarantees for a first-order penalty algorithm under the K&Lstrok; property.
         </p>
+        <figure class="paper-figure">
+          <a href="images/pareto-inline.png" data-plot="PHN-DDBO · Pareto front coverage">
+            <img src="images/pareto-inline.png" alt="Adaptive bilevel preference sampling covers trade-offs evenly across the 3D Pareto front" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>
+            Compared with fixed preference sampling, adaptive bilevel preference sampling evenly covers trade-offs across the Pareto front.
+          </figcaption>
+        </figure>
       </article>
     </section>
 
@@ -661,8 +809,8 @@
       </article>
     </section>
 
-    <section id="teaching" aria-labelledby="teaching-heading">
-      <h2 id="teaching-heading">Teaching &amp; Applied Collaborations</h2>
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Teaching &amp; Applied Collaborations</h2>
 
       <article class="entry">
         <h3>Teaching Assistant, Regression Analysis</h3>
@@ -711,8 +859,8 @@
           <button class="copy-btn" type="button" id="copy-email" aria-label="Copy email address">Copy</button>
         </li>
         <li class="contact-row">
-          <span class="contact-label">Location</span>
-          <span>Antai College of Economics and Management, Shanghai Jiao Tong University &middot; Shanghai, China</span>
+          <span class="contact-label">Address</span>
+          <span>1954 Huashan Road, Shanghai, China</span>
         </li>
       </ul>
     </section>
@@ -720,17 +868,52 @@
     <footer>Last updated December 2026</footer>
   </main>
 
+  <dialog class="plot-viewer" aria-labelledby="plot-title">
+    <div class="plot-dialog-inner">
+      <div class="plot-bar">
+        <span id="plot-title"></span>
+        <button type="button" id="plot-close" autofocus>Close</button>
+      </div>
+      <img id="plot-img" alt="" />
+    </div>
+  </dialog>
+
   <script>
     (function () {
       const btn = document.getElementById("copy-email");
-      if (!btn || !navigator.clipboard) return;
-      btn.addEventListener("click", function () {
-        navigator.clipboard.writeText("weibohuang824@gmail.com").then(function () {
-          btn.textContent = "Copied";
-          setTimeout(function () {
-            btn.textContent = "Copy";
-          }, 1600);
+      if (btn && navigator.clipboard) {
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText("weibohuang824@gmail.com").then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () {
+              btn.textContent = "Copy";
+            }, 1600);
+          });
         });
+      }
+
+      const viewer = document.querySelector(".plot-viewer");
+      if (!viewer || typeof viewer.showModal !== "function") return;
+      const title = document.getElementById("plot-title");
+      const img = document.getElementById("plot-img");
+
+      document.querySelectorAll("a[data-plot]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          title.textContent = link.dataset.plot;
+          img.src = link.href;
+          img.alt = link.querySelector("img").alt;
+          viewer.showModal();
+        });
+      });
+
+      document.getElementById("plot-close").addEventListener("click", function () {
+        viewer.close();
+      });
+
+      viewer.addEventListener("click", function (e) {
+        if (e.target === viewer) viewer.close();
       });
     })();
   </script>
